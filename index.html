@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year Progress</title>
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #000428, #004e92);
+        color: white;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        gap: 3px;
+        padding: 10px;
+    }
+
+    .day {
+        padding: 6px 0;
+        font-size: 10px;
+        border-radius: 4px;
+        background: #333;
+    }
+
+    .completed {
+        background: #00c853;
+    }
+
+    .today {
+        background: red;
+    }
+</style>
+</head>
+
+<body>
+
+<h1 id="yearTitle"></h1>
+<h2 id="progressText"></h2>
+
+<div class="grid" id="calendar"></div>
+
+<script>
+    const now = new Date();
+    const year = now.getFullYear();
+
+    const start = new Date(year, 0, 0);
+    const diff = now - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayNumber = Math.floor(diff / oneDay);
+
+    const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    const totalDays = isLeap ? 366 : 365;
+
+    document.getElementById("yearTitle").innerText = year;
+    document.getElementById("progressText").innerText =
+        "Day " + dayNumber + " / " + totalDays;
+
+    const grid = document.getElementById("calendar");
+
+    for (let i = 1; i <= totalDays; i++) {
+        let box = document.createElement("div");
+        box.classList.add("day");
+        box.innerText = i;
+
+        if (i < dayNumber) {
+            box.classList.add("completed");
+        } else if (i === dayNumber) {
+            box.classList.add("today");
+        }
+
+        grid.appendChild(box);
+    }
+</script>
+
+</body>
+</html>
